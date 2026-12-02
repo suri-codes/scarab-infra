@@ -218,7 +218,7 @@ def run_simulation(user, descriptor_data, workloads_data, infra_dir, descriptor_
                                                  seg_size, architecture, cluster_id, warmup, trace_warmup, trace_type,
                                                  trace_file, env_vars, bincmd, client_bincmd, filename, infra_dir, application_dir)
                     tmp_files.add(filename)
-                    command = '/bin/bash ' + filename
+                    command = 'bash ' + filename
                     remove_jobs.add((config_key, suite, subsuite, workload, cluster_id))
                     log_path = os.path.join(
                         log_dir,
@@ -406,7 +406,7 @@ def run_tracing(user, descriptor_data, workload_db_path, infra_dir, dbg_lvl = 2)
                                                env_vars, binary_cmd, client_bincmd, simpoint_mode, drio_args,
                                                clustering_k, filename, infra_dir, application_dir)
             tmp_files.add(filename)
-            command = '/bin/bash ' + filename
+            command = 'bash ' + filename
             subprocess.run(["mkdir", "-p", f"{docker_home}/simpoint_flow/{trace_name}/{workload}"], check=True, capture_output=True, text=True)
             log_out = f"{docker_home}/simpoint_flow/{trace_name}/{workload}/log.out"
             log_err = f"{docker_home}/simpoint_flow/{trace_name}/{workload}/log.err"

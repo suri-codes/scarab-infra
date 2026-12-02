@@ -10,3 +10,7 @@ __pycache__/
 *~
 # (escaped: an unescaped leading '#' would make this line a comment)
 \#*#
+
+# nix / direnv
+.direnv/
+result
